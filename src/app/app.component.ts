@@ -219,14 +219,11 @@ export class AppComponent {
           const element = this.seatmap[index2];
           if(element.seatRowLabel == seatSplitArr[0])
           {
-            var seatObj = element.seats[parseInt(seatSplitArr[1]) - 1];
+            var seatLabel = seatSplitArr[0] + " " + parseInt(seatSplitArr[1], 10);
+            var seatObj = element.seats.find(seat => seat.seatLabel === seatLabel);
             if(seatObj)
             {
-              console.log("\n\n\nFount Seat to block: " , seatObj);
               seatObj["status"] = "unavailable";
-              this.seatmap[index2]["seats"][parseInt(seatSplitArr[1]) - 1] = seatObj;
-              console.log("\n\n\nSeat Obj" , seatObj);
-              console.log(this.seatmap[index2]["seats"][parseInt(seatSplitArr[1]) - 1]);
               break;
             }
              
